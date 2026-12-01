@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaPRO - Dorixona Boshqaruv Dasturi</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="static/img/logo_icon.svg">
+    <link rel="shortcut icon" href="static/img/favicon.ico">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 20%, #064e3b 0%, #0f172a 60%, #020617 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Orqa fon nur va to'r effekti */
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.05) 50%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(110, 231, 183, 0.2);
+            border-radius: 28px;
+            padding: 44px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(16, 185, 129, 0.15);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Logotip konteyneri va tugmasi */
+        .logo-launcher {
+            position: relative;
+            display: inline-block;
+            margin: 15px auto 25px auto;
+            cursor: pointer;
+            text-decoration: none;
+            outline: none;
+        }
+
+        /* Pulsatsion aylanuvchi halqa */
+        .pulse-ring {
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border-radius: 38px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(6, 182, 212, 0.3));
+            filter: blur(14px);
+            opacity: 0.6;
+            animation: pulseAura 2.5s infinite alternate ease-in-out;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulseAura {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(1.08);
+                opacity: 0.85;
+            }
+        }
+
+        /* Asosiy logotip qutisi */
+        .logo-card {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #065f46, #047857);
+            border-radius: 32px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(167, 243, 208, 0.6);
+            box-shadow: 0 15px 35px rgba(4, 120, 87, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .logo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+            transition: transform 0.35s ease;
+        }
+
+        /* Hover va Click effektlari */
+        .logo-launcher:hover .logo-card {
+            transform: scale(1.08) translateY(-6px);
+            box-shadow: 0 22px 45px rgba(16, 185, 129, 0.55), 0 0 30px rgba(110, 231, 183, 0.4);
+            border-color: #a7f3d0;
+        }
+
+        .logo-launcher:hover .logo-card img {
+            transform: scale(1.06);
+        }
+
+        .logo-launcher:hover .pulse-ring {
+            opacity: 1;
+            filter: blur(18px);
+        }
+
+        .logo-launcher:active .logo-card {
+            transform: scale(0.96) translateY(2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Bosish chaqiruv belgisi */
+        .click-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: #6ee7b7;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: bounceSoft 2s infinite;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .click-hint:hover {
+            background: rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+            border-color: #6ee7b7;
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #ffffff 30%, #a7f3d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .feature-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 14px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .feature-item i {
+            color: #10b981;
+            font-size: 14px;
+        }
+
+        /* Asosiy tugma */
+        .btn-enter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 24px;
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 16px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-enter:hover {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-enter:active {
+            transform: translateY(1px);
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* Kirish animatsiyasi */
+        .launching {
+            animation: zoomOutLaunch 0.6s forwards ease-in-out;
+        }
+
+        @keyframes zoomOutLaunch {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="container" id="mainContainer">
+        <!-- LOGOTIP TUGMASI (Logotipni bosganda dasturga kirib ketadi) -->
+        <div class="logo-launcher" id="logoLauncherBtn" onclick="enterDorixonaApp()" title="Dasturga kirish uchun bosing">
+            <div class="pulse-ring"></div>
+            <div class="logo-card">
+                <img src="static/img/logo_icon.svg" alt="PharmaPRO Dorixona Logotipi">
+            </div>
+        </div>
+
+        <div onclick="enterDorixonaApp()" class="click-hint" role="button" tabindex="0">
+            <i class="fa-solid fa-arrow-pointer"></i>
+            <span>Logotip ustiga bosing — Dasturga kirish</span>
+        </div>
+
+        <h1>PharmaPRO</h1>
+        <p class="subtitle">Dorixona dori vositalari narxlari, zaxirasi va kassa boshqaruvi elektron tizimi</p>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Dori vositalari bazasi</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-cash-register"></i>
+                <span>Tezkor kassa & savdo</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Muddati & zaxira nazorati</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Hisobot & kassa cheki</span>
+            </div>
+        </div>
+
+        <!-- Qo'shimcha tezkor kirish tugmasi -->
+        <button class="btn-enter" onclick="enterDorixonaApp()">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <span id="btnText">Dasturga Kirish</span>
+        </button>
+
+        <p class="footer-note">
+            PharmaPRO v1.0 • Standart Server yoki Avtonom Offline rejimida ishlaydi
+        </p>
+    </div>
+
+    <script>
+        let isRedirecting = false;
+
+        function playClickSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.15);
+            } catch (e) {
+                // Audio ruxsat bo'lmasa xatosiz o'tadi
+            }
+        }
+
+        async function enterDorixonaApp() {
+            if (isRedirecting) return;
+            isRedirecting = true;
+
+            playClickSound();
+
+            const container = document.getElementById('mainContainer');
+            const btnText = document.getElementById('btnText');
+            if (btnText) btnText.innerText = "Dastur ochilmoqda...";
+
+            container.classList.add('launching');
+
+            // 1-navbatda localhost:8000 serverini tekshirish
+            let targetUrl = "static/index.html";
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 600);
+                const resp = await fetch("http://127.0.0.1:8000/", { 
+                    method: "HEAD", 
+                    mode: "no-cors",
+                    signal: controller.signal 
+                });
+                clearTimeout(timeoutId);
+                // Agar server javob bersa
+                targetUrl = "http://localhost:8000/";
+            } catch (err) {
+                // Server ishlamayotgan bo'lsa, to'g'ridan-to'g'ri statik sahifaga yo'naltirish
+                targetUrl = "static/index.html";
+            }
+
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 400);
+        }
+
+        // Klaviatura orqali Enter bosilganda ham kirish
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                enterDorixonaApp();
+            }
+        });
+    </script>
+</body>
+</html>

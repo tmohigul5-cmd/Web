@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+
+    <linearGradient id="badgeCross" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+
+    <linearGradient id="accentG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+
+    <linearGradient id="leafG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <filter id="badgeShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#064e3b" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Central Badge Icon -->
+  <g transform="translate(60, 20)">
+    <!-- Base squircle -->
+    <rect x="0" y="0" width="200" height="200" rx="50" fill="url(#badgeBg)" filter="url(#badgeShadow)"/>
+    <rect x="2" y="2" width="196" height="196" rx="48" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-opacity="0.5"/>
+
+    <!-- Medical Cross -->
+    <path d="
+      M 82 32 A 8 8 0 0 1 90 24 L 110 24 A 8 8 0 0 1 118 32 L 118 82 L 168 82 A 8 8 0 0 1 176 90 L 176 110 A 8 8 0 0 1 168 118 L 118 118 L 118 168 A 8 8 0 0 1 110 176 L 90 176 A 8 8 0 0 1 82 168 L 82 118 L 32 118 A 8 8 0 0 1 24 110 L 24 90 A 8 8 0 0 1 32 82 L 82 82 Z" 
+      fill="url(#badgeCross)"
+    />
+
+    <!-- Mortar & Pestle -->
+    <path d="M 68 112 C 68 136, 84 148, 100 148 C 116 148, 132 136, 132 112 L 135 106 C 136 104, 134 102, 132 102 L 68 102 C 66 102, 64 104, 65 106 Z" 
+          fill="url(#accentG)" />
+    <rect x="63" y="100" width="74" height="6" rx="3" fill="#047857"/>
+
+    <!-- Pestle -->
+    <g transform="rotate(32 102 98)">
+      <rect x="98" y="66" width="9" height="46" rx="4.5" fill="url(#goldG)"/>
+      <ellipse cx="102.5" cy="67" rx="6" ry="4" fill="#fef08a"/>
+    </g>
+
+    <!-- Leaf -->
+    <path d="M 82 140 C 60 134, 52 112, 58 88 C 72 92, 86 110, 82 140 Z" fill="url(#leafG)"/>
+
+    <!-- Sparkle -->
+    <path d="M 140 68 Q 140 76, 148 76 Q 140 76, 140 84 Q 140 76, 132 76 Q 140 76, 140 68 Z" fill="#fbbf24"/>
+  </g>
+
+  <!-- Typography below badge -->
+  <g transform="translate(160, 270)">
+    <!-- Brand Title -->
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.5" fill="#0f172a" text-anchor="middle">
+      Pharma<tspan fill="#059669">PRO</tspan>
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="0" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="12" letter-spacing="2.5" fill="#64748b" text-anchor="middle" text-transform="uppercase">
+      DORIXONA TIZIMI
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaPRO - Dorixona Boshqaruv Tizimi</title>
+    <!-- Favicon & Brand Icons -->
+    <link rel="icon" type="image/svg+xml" href="img/logo_icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/logo_icon.png">
+    <link rel="apple-touch-icon" href="img/logo_icon.png">
+    <link rel="shortcut icon" href="img/favicon.ico">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+    <!-- YUQORI HEADER -->
+    <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo va Tizim nomi (Logotipni bosganda bosh sahifaga o'tadi) -->
+                <div onclick="navigateToHome()" class="flex items-center gap-3 cursor-pointer group select-none transition-transform active:scale-95" title="Bosh sahifa / Yangilash">
+                    <div class="relative w-11 h-11 rounded-xl overflow-hidden shadow-md shadow-emerald-600/25 group-hover:shadow-emerald-500/50 group-hover:scale-105 transition-all duration-200 bg-white dark:bg-slate-800 p-0.5 border border-emerald-500/30 flex items-center justify-center">
+                        <img src="img/logo_icon.svg" alt="PharmaPRO Logo" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent group-hover:from-emerald-500 group-hover:to-teal-400 transition-colors">
+                                PharmaPRO
+                            </h1>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                                Dorixona v1.0
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Dori vositalari narxlari va zaxira bazasi</p>
+                    </div>
+                </div>
+
+                <!-- Markaziy Tab Tugmalari -->
+                <nav class="hidden md:flex items-center space-x-1 bg-slate-100 dark:bg-slate-900/60 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <button onclick="switchTab('baza')" id="tabBtn-baza" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Dori Bazasi</span>
+                    </button>
+                    <button onclick="switchTab('pos')" id="tabBtn-pos" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400">
+                        <i class="fa-solid fa-cash-register"></i>
+                        <span>Kassa (Sotuv)</span>
+                        <span id="cartBadgeNav" class="hidden text-xs bg-emerald-500 text-white font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchTab('kirim')" id="tabBtn-kirim" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span>Kirim & Zaxira</span>
+                    </button>
+                    <button onclick="switchTab('hisobot')" id="tabBtn-hisobot" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Hisobotlar</span>
+                    </button>
+                    <button onclick="switchTab('ogohlantirish')" id="tabBtn-ogohlantirish" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Ogohlantirish</span>
+                        <span id="alertBadgeNav" class="text-xs bg-amber-500 text-white font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                </nav>
+
+                <!-- O'ng Tomondagi Boshqaruv Elementlari -->
+                <div class="flex items-center gap-3">
+                    <!-- Real-time soat -->
+                    <div class="hidden lg:flex flex-col text-right">
+                        <span id="liveClockTime" class="text-sm font-bold text-slate-700 dark:text-slate-200">09:30:00</span>
+                        <span id="liveClockDate" class="text-xs text-slate-500 dark:text-slate-400">06-Noyabr, 2026</span>
+                    </div>
+
+                    <!-- Tezkor Yangi Dori Tugmasi -->
+                    <button onclick="openAddMedicineModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/30 transition-all">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Yangi Dori</span>
+                    </button>
+
+                    <!-- Dark mode toggle -->
+                    <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="Mavzuni o'zgartirish">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Tab Navigatsiya -->
+        <div class="md:hidden flex overflow-x-auto px-4 py-2 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-x-2">
+            <button onclick="switchTab('baza')" class="mobile-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-emerald-600">Dori Bazasi</button>
+            <button onclick="switchTab('pos')" class="mobile-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Kassa (POS)</button>
+            <button onclick="switchTab('kirim')" class="mobile-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Kirim</button>
+            <button onclick="switchTab('hisobot')" class="mobile-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Hisobot</button>
+            <button onclick="switchTab('ogohlantirish')" class="mobile-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Ogohlantirish</button>
+        </div>
+    </header>
+
+    <!-- ASOSIY KONTENT -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+
+        <!-- STATISTIKA BLOKI (KPI DASHBOARD) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-6">
+            <!-- Jami Dori Turlari -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span>Dori Turlari</span>
+                    <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <i class="fa-solid fa-pills text-xs"></i>
+                    </span>
+                </div>
+                <div class="mt-2">
+                    <span id="kpiTotalTypes" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100">0</span>
+                    <span class="text-xs text-slate-400 ml-1">xil</span>
+                </div>
+            </div>
+
+            <!-- Jami Qoldiq Qadoqlar -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span>Jami Zaxira</span>
+                    <span class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-box text-xs"></i>
+                    </span>
+                </div>
+                <div class="mt-2">
+                    <span id="kpiTotalStock" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+                    <span class="text-xs text-slate-400 ml-1">dona</span>
+                </div>
+            </div>
+
+            <!-- Baza Sotish Qiymati -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span>Zaxira Qiymati</span>
+                    <span class="w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                        <i class="fa-solid fa-coins text-xs"></i>
+                    </span>
+                </div>
+                <div class="mt-2">
+                    <span id="kpiInventoryValue" class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100">0</span>
+                    <span class="text-xs text-slate-400 block font-normal">so'm</span>
+                </div>
+            </div>
+
+            <!-- Kutilayotgan Sof Foyda -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span>Kutilayotgan Foyda</span>
+                    <span class="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                        <i class="fa-solid fa-chart-pie text-xs"></i>
+                    </span>
+                </div>
+                <div class="mt-2">
+                    <span id="kpiExpectedProfit" class="text-lg sm:text-xl font-extrabold text-teal-600 dark:text-teal-400">0</span>
+                    <span class="text-xs text-slate-400 block font-normal">so'm</span>
+                </div>
+            </div>
+
+            <!-- Kam Qolgan Dorilar -->
+            <div onclick="switchTabAndFilter('ogohlantirish', 'low_stock')" class="cursor-pointer hover:border-amber-400 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between transition-all">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span>Kam qolganlar</span>
+                    <span class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <i class="fa-solid fa-triangle-exclamation text-xs"></i>
+                    </span>
+                </div>
+                <div class="mt-2">
+                    <span id="kpiLowStock" class="text-xl sm:text-2xl font-extrabold text-amber-500">0</span>
+                    <span class="text-xs text-slate-400 ml-1">tur</span>
+                </div>
+            </div>
+
+            <!-- Bugungi Sotuv -->
+            <div onclick="switchTab('hisobot')" class="cursor-pointer hover:border-emerald-400 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between transition-all">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span>Bugungi Savdo</span>
+                    <span class="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                        <i class="fa-solid fa-receipt text-xs"></i>
+                    </span>
+                </div>
+                <div class="mt-2">
+                    <span id="kpiTodaySales" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+                    <span class="text-xs text-slate-400 block font-normal"><span id="kpiTodaySalesCount">0</span> ta chek</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 1: DORI VOSITALARI BAZASI VA ZAXIRASI -->
+        <div id="tabContent-baza" class="tab-pane block">
+            <!-- Filtr va Qidiruv Paneli -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-4">
+                <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                    
+                    <!-- Tezkor qidiruv -->
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            oninput="handleSearch(this.value)"
+                            placeholder="Dori nomi, shtrix-kod, xalqaro nomi yoki ishlab chiqaruvchi bo'yicha qidirish..." 
+                            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                        >
+                        <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Kategoriya va Saralash filtrlari -->
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                        <select id="categorySelect" onchange="handleCategoryFilter(this.value)" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            <option value="Barchasi">Barcha Kategoriyalar</option>
+                        </select>
+
+                        <select id="sortBySelect" onchange="handleSort(this.value)" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            <option value="name_asc">Nomi: A - Z</option>
+                            <option value="name_desc">Nomi: Z - A</option>
+                            <option value="price_asc">Narxi: Arzondan qimmatga</option>
+                            <option value="price_desc">Narxi: Qimmatdan arzonga</option>
+                            <option value="stock_desc">Zaxira: Ko'pdan kamga</option>
+                            <option value="stock_asc">Zaxira: Kamdan ko'pga</option>
+                            <option value="expiry_asc">Muddati: Yaqinroq</option>
+                        </select>
+
+                        <!-- Eksport CSV -->
+                        <a href="/api/export/csv" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium flex items-center gap-1.5 transition-colors" title="Excel / CSV yuklab olish">
+                            <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Holat bo'yicha filter tugmalari (Pills) -->
+                <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60 overflow-x-auto pb-1">
+                    <span class="text-xs text-slate-400 font-medium whitespace-nowrap">Holat:</span>
+                    <button onclick="setStatusFilter('all')" class="status-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">Barchasi</button>
+                    <button onclick="setStatusFilter('in_stock')" class="status-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Mavjudlari</button>
+                    <button onclick="setStatusFilter('low_stock')" class="status-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30">⚠️ Kam qolganlar (<10)</button>
+                    <button onclick="setStatusFilter('expiring_soon')" class="status-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30">⏳ Muddati yaqin</button>
+                    <button onclick="setStatusFilter('prescription')" class="status-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/30">📑 Retseptli</button>
+                </div>
+            </div>
+
+            <!-- Dori Vositalari Jadvali -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                <th class="py-3.5 px-4">Dori Vositasining Nomi</th>
+                                <th class="py-3.5 px-3">Kategoriya & Shakli</th>
+                                <th class="py-3.5 px-3">Ishlab Chiqaruvchi</th>
+                                <th class="py-3.5 px-3 text-right">Kirim Narxi</th>
+                                <th class="py-3.5 px-3 text-right">Sotish Narxi</th>
+                                <th class="py-3.5 px-3 text-center">Zaxira Qoldig'i</th>
+                                <th class="py-3.5 px-3 text-center">Yaroqlilik</th>
+                                <th class="py-3.5 px-3 text-center">Tokcha</th>
+                                <th class="py-3.5 px-4 text-center">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicinesTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60 text-sm">
+                            <!-- JS orqali dinamik to'ldiriladi -->
+                            <tr>
+                                <td colspan="9" class="py-12 text-center text-slate-400">
+                                    <i class="fa-solid fa-spinner fa-spin text-2xl text-emerald-500 mb-2"></i>
+                                    <p>Ma'lumotlar yuklanmoqda...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Jadval tagidagi status qatori -->
+                <div class="px-4 py-3 bg-slate-50 dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <div>
+                        Ko'rsatilmoqda: <span id="medicinesCountDisplay" class="font-bold text-slate-700 dark:text-slate-200">0</span> ta dori
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Yetarli zaxira</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Kam qolgan</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Tugagan / Muddati o'tgan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: KASSA (POS) VA TEZKOR SOTUV -->
+        <div id="tabContent-pos" class="tab-pane hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Chap qism: Dorilar katalogi va qidiruv (8 ustun) -->
+                <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+                    <!-- Qidiruv va Shtrix-kod skanerlash -->
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-barcode absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-lg"></i>
+                            <input 
+                                type="text" 
+                                id="posSearchInput" 
+                                oninput="handlePosSearch(this.value)"
+                                onkeydown="handleBarcodeEnter(event)"
+                                placeholder="Shtrix-kod skanerlang yoki dori nomini yozing..." 
+                                class="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-emerald-500/40 focus:border-emerald-500 bg-emerald-50/20 dark:bg-slate-900/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                                autofocus
+                            >
+                        </div>
+                        <select id="posCategorySelect" onchange="handlePosCategoryFilter(this.value)" class="px-3 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                            <option value="Barchasi">Barcha Toifalar</option>
+                        </select>
+                    </div>
+
+                    <!-- Dorilar Grid/Katalogi -->
+                    <div id="posMedicinesGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[620px] overflow-y-auto pr-1">
+                        <!-- JS orqali to'ldiriladi -->
+                    </div>
+                </div>
+
+                <!-- O'ng qism: Faol Kassa Savati va Hisob-kitob (4 ustun) -->
+                <div class="lg:col-span-5 xl:col-span-4">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm overflow-hidden flex flex-col h-[700px]">
+                        
+                        <!-- Savat Sarlavhasi -->
+                        <div class="p-4 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </span>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100">Kassa Savati</h2>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/50">
+                                            <i class="fa-solid fa-robot"></i> AI Guard
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-slate-500">Xaridor cheki</p>
+                                </div>
+                            </div>
+                            <button onclick="clearCart()" class="text-xs text-rose-500 hover:text-rose-700 font-medium flex items-center gap-1 hover:underline">
+                                <i class="fa-solid fa-trash-can"></i>
+                                Tozalash
+                            </button>
+                        </div>
+
+                        <!-- 🤖 AI DORI INKOMPATIBILLIGI (O'ZARO TO'G'RI KELMASLIGI) OGOHLANTIRISH BLOKI -->
+                        <div id="aiInteractionBox" class="hidden mx-3 mt-3 mb-1 p-3.5 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 dark:from-rose-950/50 dark:to-amber-950/30 border-2 border-rose-500/80 shadow-md animate-pulse">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center text-sm shrink-0 shadow-sm">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300 flex items-center gap-1">
+                                            <i class="fa-solid fa-robot"></i> AI Nazorati: Inkompatibillik!
+                                        </span>
+                                        <span id="aiConflictCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-600 text-white font-extrabold">1 XAVF</span>
+                                    </div>
+                                    <p id="aiConflictMessage" class="text-xs font-black text-rose-900 dark:text-rose-100 mt-1 leading-snug">
+                                        «Diqqat! Ushbu ikki preparatni birga qabul qilish ichki qon ketish xavfini oshiradi!»
+                                    </p>
+                                    <div id="aiConflictItemsList" class="mt-2 space-y-1.5 text-[11px]">
+                                        <!-- JS orqali to'ldiriladi -->
+                                    </div>
+                                    <div class="mt-2 pt-1.5 border-t border-rose-200 dark:border-rose-900/60 flex items-center justify-between text-[11px]">
+                                        <span class="font-bold text-rose-700 dark:text-rose-300 flex items-center gap-1">
+                                            <i class="fa-solid fa-bell"></i> Xaridorni ogohlantiring!
+                                        </span>
+                                        <button onclick="openAiDetailsModal()" class="text-xs font-bold text-rose-700 dark:text-rose-300 underline hover:text-rose-900">
+                                            Batafsil tavsiya &rarr;
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 🤖 AI TIZIMI: BARCHA DORILAR MOS (XAVF YO'Q) HOLATI -->
+                        <div id="aiSafeBox" class="hidden mx-3 mt-2 mb-1 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-300">
+                            <span class="flex items-center gap-1.5 font-semibold text-[11px]">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>AI Farmatsevt: Tanlangan dorilar o'zaro xavfsiz va mos</span>
+                            </span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">100% OK</span>
+                        </div>
+
+                        <!-- Savatdagi elementlar ro'yxati -->
+                        <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-2.5">
+                            <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 p-6">
+                                <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center text-slate-300 dark:text-slate-500 mb-3 text-2xl">
+                                    <i class="fa-solid fa-basket-shopping"></i>
+                                </div>
+                                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Savat hozircha bo'sh</p>
+                                <p class="text-xs text-slate-400 mt-1">Chapdagi ro'yxatdan dorilarni tanlang yoki shtrix-kodni skanerlang</p>
+                            </div>
+                        </div>
+
+                        <!-- Savat hisob-kitob bloki -->
+                        <div class="p-4 bg-slate-50/80 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-700 space-y-3">
+                            <!-- Chegirma -->
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-500 dark:text-slate-400">Chegirma (so'm):</span>
+                                <input 
+                                    type="number" 
+                                    id="cartDiscountInput" 
+                                    value="0" 
+                                    min="0"
+                                    oninput="calculateCartTotals()"
+                                    class="w-28 text-right px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                                >
+                            </div>
+
+                            <!-- To'lov turi tanlash -->
+                            <div>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 block mb-1.5 font-medium">To'lov shakli:</span>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="setPaymentMethod('Naqd')" id="payBtn-Naqd" class="pay-method-btn py-2 px-1 text-xs font-bold rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-money-bill-wave"></i> Naqd
+                                    </button>
+                                    <button onclick="setPaymentMethod('Karta (Uzcard/Humo)')" id="payBtn-Karta" class="pay-method-btn py-2 px-1 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-credit-card"></i> Karta
+                                    </button>
+                                    <button onclick="setPaymentMethod('Click / Payme')" id="payBtn-Online" class="pay-method-btn py-2 px-1 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-qrcode"></i> Click/Payme
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Naqd pul kiritilganda qaytim hisobi -->
+                            <div id="cashPaidWrapper" class="flex items-center justify-between text-xs pt-1">
+                                <span class="text-slate-500 dark:text-slate-400">Xaridor bergan pul:</span>
+                                <input 
+                                    type="number" 
+                                    id="cartPaidInput" 
+                                    placeholder="0" 
+                                    oninput="calculateCartTotals()"
+                                    class="w-32 text-right px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                                >
+                            </div>
+
+                            <div id="cashChangeWrapper" class="hidden flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-bold">
+                                <span>Qaytim:</span>
+                                <span id="cartChangeAmount">0 so'm</span>
+                            </div>
+
+                            <!-- Jami to'lov summasi -->
+                            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-baseline justify-between">
+                                <span class="text-sm font-bold text-slate-700 dark:text-slate-200">Jami To'lov:</span>
+                                <div>
+                                    <span id="cartFinalAmount" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+                                    <span class="text-xs text-slate-400 ml-1">so'm</span>
+                                </div>
+                            </div>
+
+                            <!-- Sotuvni yakunlash tugmasi -->
+                            <button 
+                                id="btnCheckout"
+                                onclick="processCheckout()" 
+                                disabled
+                                class="w-full py-3.5 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 text-sm"
+                            >
+                                <i class="fa-solid fa-print"></i>
+                                <span>Sotish va Chek Chiqarish</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: KIRIM QILISH & YANGI DORI QO'SHISH -->
+        <div id="tabContent-kirim" class="tab-pane hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 1-shakl: Mavjud dorining zaxirasini to'ldirish (Tezkor kirim) -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-700">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-boxes-packing"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">Zaxirani To'ldirish (Tezkor Kirim)</h3>
+                            <p class="text-xs text-slate-500">Mavjud dorining soni va narxini yangilash</p>
+                        </div>
+                    </div>
+
+                    <form id="refillStockForm" onsubmit="handleRefillSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Dorini tanlang *</label>
+                            <select id="refillMedicineSelect" required onchange="handleRefillMedicineChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-blue-500">
+                                <option value="">-- Dorini tanlang --</option>
+                            </select>
+                        </div>
+
+                        <div id="refillCurrentDetails" class="hidden p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60 text-xs space-y-1">
+                            <div class="flex justify-between"><span class="text-slate-500">Hozirgi zaxira:</span> <span id="refillCurrentStock" class="font-bold text-slate-700 dark:text-slate-200">0 dona</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Hozirgi kirim narxi:</span> <span id="refillCurrentBuyPrice" class="font-bold">0 so'm</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Hozirgi sotish narxi:</span> <span id="refillCurrentSellPrice" class="font-bold text-emerald-600">0 so'm</span></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Kirim soni (dona) *</label>
+                                <input type="number" id="refillQuantity" required min="1" placeholder="Masalan: 50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm font-semibold focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Yangi kirim narxi</label>
+                                <input type="number" id="refillBuyPrice" min="0" placeholder="Kirim narxi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Yangi sotish narxi</label>
+                                <input type="number" id="refillSellPrice" min="0" placeholder="Sotish narxi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm font-semibold focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Izoh / Partiya hujjati</label>
+                            <input type="text" id="refillNote" placeholder="Faktura № yoki ta'minotchi nomi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/30 transition-all flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Zaxirani To'ldirish</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2-shakl: Yangi Dori Vositasini Bazaga Kiritish -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-700">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-file-circle-plus"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">Yangi Dori Qo'shish</h3>
+                            <p class="text-xs text-slate-500">Bazaga yangi dori vositasini ro'yxatdan o'tkazish</p>
+                        </div>
+                    </div>
+
+                    <form id="newMedicineForm" onsubmit="handleNewMedicineSubmit(event)" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Dori Nomi va Dozasi *</label>
+                                <input type="text" id="newMedName" required placeholder="Masalan: Paratsetamol 500mg №10" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Shtrix-kod</label>
+                                <input type="text" id="newMedBarcode" placeholder="Skanerlang yoki kiriting" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Xalqaro nomi (INN)</label>
+                                <input type="text" id="newMedGeneric" placeholder="Masalan: Paracetamol" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kategoriya / Guruh *</label>
+                                <input type="text" id="newMedCategory" required list="categoryDatalist" placeholder="Og'riq qoldiruvchi, Antibiotik..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                                <datalist id="categoryDatalist">
+                                    <option value="Og'riq qoldiruvchi">
+                                    <option value="Antibiotik">
+                                    <option value="Oshqozon-ichak">
+                                    <option value="Shamollash">
+                                    <option value="Yurak-qon tomir">
+                                    <option value="Vitaminlar">
+                                    <option value="Allergiyaga qarshi">
+                                    <option value="Antiseptik">
+                                    <option value="Tinchlantiruvchi">
+                                </datalist>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Dori Shakli *</label>
+                                <select id="newMedForm" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                                    <option value="Tabletka">Tabletka</option>
+                                    <option value="Kapsula">Kapsula</option>
+                                    <option value="Sirop">Sirop</option>
+                                    <option value="Ampula">Ampula / Inyeksiya</option>
+                                    <option value="Maz/Krem">Maz / Krem</option>
+                                    <option value="Tomchi">Tomchi</option>
+                                    <option value="Kukun">Kukun</option>
+                                    <option value="Aerozol">Aerozol / Sprey</option>
+                                    <option value="Eritma">Eritma</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ishlab chiqaruvchi *</label>
+                                <input type="text" id="newMedManufacturer" required placeholder="Nobel, Berlin-Chemie..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Davlat *</label>
+                                <input type="text" id="newMedCountry" value="O'zbekiston" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kirim Narxi (so'm) *</label>
+                                <input type="number" id="newMedBuyPrice" required min="0" placeholder="Masalan: 3000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Sotish Narxi (so'm) *</label>
+                                <input type="number" id="newMedSellPrice" required min="0" placeholder="Masalan: 4500" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm font-semibold focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Boshlang'ich Zaxira (dona) *</label>
+                                <input type="number" id="newMedStock" required min="0" value="50" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Yaroqlilik Muddati *</label>
+                                <input type="date" id="newMedExpiry" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tokchadagi joyi</label>
+                                <input type="text" id="newMedShelf" value="A-1" placeholder="A-1, Muzlatkich..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div class="flex items-center h-full pt-4">
+                                <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                    <input type="checkbox" id="newMedPrescription" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <span>Retsept bilan sotiladi</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Qo'llash ko'rsatmasi / Izoh</label>
+                            <input type="text" id="newMedInstructions" placeholder="Dori haqida qisqacha ko'rsatma" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Bazaga Saqlash</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: HISOBOTLAR VA SOTUVLAR JURNALI -->
+        <div id="tabContent-hisobot" class="tab-pane hidden space-y-6">
+            <!-- Moliyaviy Xulosa Kartalari -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700 gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">Moliyaviy Hisobot & Baza Zaxirasi</h3>
+                        <p class="text-xs text-slate-500">Dorixona tovar aylanmasi va sotuv statistikasi</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="/api/export/csv" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-500/30 flex items-center gap-1.5 hover:bg-emerald-100">
+                            <i class="fa-solid fa-download"></i> CSV Yuklab Olish
+                        </a>
+                        <a href="/api/export/json" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-200">
+                            <i class="fa-solid fa-database"></i> JSON Backup
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="text-xs text-slate-500">Jami Zaxira Tannarxi (Kirim)</span>
+                        <div class="text-xl font-extrabold text-slate-800 dark:text-slate-100 mt-1" id="repInventoryCost">0 so'm</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="text-xs text-slate-500">Jami Chakana Qiymat (Sotish)</span>
+                        <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="repInventoryValue">0 so'm</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="text-xs text-slate-500">Kutilayotgan Umumiy Foyda</span>
+                        <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 mt-1" id="repExpectedProfit">0 so'm</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="text-xs text-slate-500">Jami Savdo (Barcha vaqt)</span>
+                        <div class="text-xl font-extrabold text-blue-600 dark:text-blue-400 mt-1" id="repAllSalesTotal">0 so'm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oxirgi Kassa Sotuvlari Tarixi -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm overflow-hidden">
+                <div class="p-4 bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">Kassa Sotuvlari Jurnali</h3>
+                    </div>
+                    <button onclick="loadSalesHistory()" class="text-xs text-emerald-600 hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-arrows-rotate"></i> Yangilash
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-900/40 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                                <th class="py-3 px-4">Chek Raqami</th>
+                                <th class="py-3 px-3">Sana & Vaqt</th>
+                                <th class="py-3 px-3 text-center">Dori Turlari</th>
+                                <th class="py-3 px-3 text-right">Summa</th>
+                                <th class="py-3 px-3">To'lov Turi</th>
+                                <th class="py-3 px-3">Kassir</th>
+                                <th class="py-3 px-4 text-center">Chekni Ko'rish</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesHistoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60">
+                            <!-- JS orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: OGOHLANTIRISHLAR (KAM QOLGAN & MUDDATI YAUSHLANGANLAR) -->
+        <div id="tabContent-ogohlantirish" class="tab-pane hidden space-y-6">
+            <!-- Tugayotgan dorilar -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-amber-200 dark:border-amber-900/50 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">Zaxirasi Tugayotgan Dorilar (Diqqat talab qilinadi)</h3>
+                        <p class="text-xs text-slate-500">Qoldig'i minimal me'yordan kam qolgan dorilar ro'yxati</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-amber-50/50 dark:bg-amber-950/20 text-xs font-semibold text-slate-500 border-b border-amber-100 dark:border-amber-900/30">
+                                <th class="py-2.5 px-3">Dori Nomi</th>
+                                <th class="py-2.5 px-3">Kategoriya</th>
+                                <th class="py-2.5 px-3 text-center">Hozirgi Qoldiq</th>
+                                <th class="py-2.5 px-3 text-center">Minimal Me'yor</th>
+                                <th class="py-2.5 px-3 text-center">Tokcha</th>
+                                <th class="py-2.5 px-3 text-center">Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60">
+                            <!-- JS to'ldiradi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Yaroqlilik muddati yaqinlashgan dorilar -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-rose-200 dark:border-rose-900/50 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">Yaroqlilik Muddati Yaqinlashgan Dorilar (60 kun ichida)</h3>
+                        <p class="text-xs text-slate-500">Muddati o'tish arafasidagi yoki o'tgan dorilar nazorati</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-rose-50/50 dark:bg-rose-950/20 text-xs font-semibold text-slate-500 border-b border-rose-100 dark:border-rose-900/30">
+                                <th class="py-2.5 px-3">Dori Nomi</th>
+                                <th class="py-2.5 px-3">Yaroqlilik Sanasi</th>
+                                <th class="py-2.5 px-3 text-center">Qolgan Vaqt</th>
+                                <th class="py-2.5 px-3 text-center">Zaxiradagi Soni</th>
+                                <th class="py-2.5 px-3 text-right">Zaxira Qiymati</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expiringTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60">
+                            <!-- JS to'ldiradi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-3 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>PharmaPRO &copy; 2026 - O'zbekiston dorixonalari uchun elektron boshqaruv va zaxira dasturi</span>
+            <span class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Tizim faol: SQLite bazasi ulangan</span>
+            </span>
+        </div>
+    </footer>
+
+    <!-- MODAL: DORI TAHRIRLASH -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 modal-backdrop">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-700">
+                <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">Dori Ma'lumotlarini Tahrirlash</h3>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="editMedicineForm" onsubmit="handleEditSubmit(event)" class="space-y-3.5">
+                <input type="hidden" id="editMedId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold mb-1">Dori Nomi *</label>
+                        <input type="text" id="editMedName" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Shtrix-kod</label>
+                        <input type="text" id="editMedBarcode" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Xalqaro nomi (INN)</label>
+                        <input type="text" id="editMedGeneric" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Kategoriya</label>
+                        <input type="text" id="editMedCategory" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Dori Shakli</label>
+                        <input type="text" id="editMedForm" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Ishlab chiqaruvchi</label>
+                        <input type="text" id="editMedManufacturer" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Davlat</label>
+                        <input type="text" id="editMedCountry" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Kirim Narxi (so'm)</label>
+                        <input type="number" id="editMedBuyPrice" required min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Sotish Narxi (so'm)</label>
+                        <input type="number" id="editMedSellPrice" required min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm font-bold text-emerald-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Mavjud Zaxira (dona)</label>
+                        <input type="number" id="editMedStock" required min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Minimal Xavfsiz Qoldiq</label>
+                        <input type="number" id="editMedMinStock" required min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Yaroqlilik Muddati</label>
+                        <input type="date" id="editMedExpiry" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Tokcha / Joylashuvi</label>
+                        <input type="text" id="editMedShelf" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold">
+                        <input type="checkbox" id="editMedPrescription" class="w-4 h-4 rounded text-emerald-600">
+                        <span>Retsept bilan sotiladi</span>
+                    </label>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-300">Bekor qilish</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: KASSA CHEKI VA CHOP ETISH -->
+    <div id="receiptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 modal-backdrop">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-5 overflow-hidden">
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100 dark:border-slate-700">
+                <span class="text-sm font-bold text-emerald-600 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> To'lov muvaffaqiyatli!
+                </span>
+                <button onclick="closeReceiptModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Chek ko'rinishi (Ekranda) -->
+            <div id="receiptModalBody" class="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700 font-mono text-xs text-slate-800 dark:text-slate-200 space-y-2">
+                <!-- JS to'ldiradi -->
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button onclick="printCurrentReceipt()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Chekni Chop Etish</span>
+                </button>
+                <button onclick="closeReceiptModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium">
+                    Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: AI DORI INKOMPATIBILLIGI VA KLINIK OGOHLANTIRISH -->
+    <div id="aiIncompatibilityModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 modal-backdrop">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-2xl shadow-2xl border-2 border-rose-500 overflow-hidden animate-scale-up">
+            <div class="p-4 bg-gradient-to-r from-rose-600 to-red-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-bold tracking-wide uppercase">🤖 AI Dori Inkompatibilligi Ogohlantirishi</h3>
+                        <p class="text-xs text-rose-100">Xaridor salomatligi uchun kritik xavf aniqlandi</p>
+                    </div>
+                </div>
+                <button onclick="closeAiModal()" class="text-white/80 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="aiModalContent" class="p-5 max-h-[460px] overflow-y-auto space-y-4 text-xs text-slate-700 dark:text-slate-200">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+
+            <div class="p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                <button onclick="closeAiModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 font-semibold text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Savatga qaytish
+                </button>
+                <button onclick="confirmAiCheckoutWarning()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Tushundim, xaridor ogohlantirildi (Sotuv)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHOP ETISH UCHUN MAXSUS CHEK MAYDONI -->
+    <div id="receiptPrintArea"></div>
+
+    <!-- TOAST XABARNOMALAR -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JS Skriptlar -->
+    <script src="js/app.js"></script>
+</body>
+</html>
